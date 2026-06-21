@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemxai-literature-extractor"
+version = "0.1.0"
+description = "Evidence-grounded extraction of chemistry literature into structured synthesis records."
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core==1.0.4",
+    "langchain-openai==1.0.2",
+    "langgraph==1.0.2",
+    "openai==2.7.2",
+    "pandas==2.2.3",
+    "pydantic==2.11.7",
+    "PyMuPDF==1.24.1",
+    "python-dotenv==1.1.1",
+    "rich==14.1.0",
+    "typer==0.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.1",
+    "pytest-asyncio==1.3.0",
+    "ruff==0.12.10",
+]
+
+[project.scripts]
+chemxai-lit = "chemxai_literature.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
