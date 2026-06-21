@@ -37,6 +37,10 @@ Put the API key in `.env`.
 
 ## 2. Initialize folders
 
+`input/` and `output/` are excluded from version control. You must create them locally before running the pipeline.
+
+Run the init command:
+
 ```bash
 chemxai-lit init
 ```
@@ -45,17 +49,21 @@ This creates:
 
 ```text
 input/
-├── papers/
-├── research-topic/topic.md
-└── experimental-results/
+├── papers/               ← drop your PDF files here
+├── research-topic/
+│   └── topic.md          ← describe your research topic
+└── experimental-results/ ← place your experiment JSON files here
 
 output/
-├── runs/
-└── latest/
+├── runs/                 ← one subdirectory per run, never overwritten
+└── latest/               ← symlink to the most recent successful run
 
 data/
-└── literature.sqlite
+└── literature.sqlite     ← cumulative SQLite database (also gitignored)
 ```
+
+> **Note:** `input/`, `output/`, and `data/` are listed in `.gitignore`.
+> They are never committed. Recreate them with `chemxai-lit init` (or `make init`) on each new machine.
 
 ## 3. Add a topic
 
