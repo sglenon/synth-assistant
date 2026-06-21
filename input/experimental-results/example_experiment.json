@@ -1,0 +1,24 @@
+{
+  "compound_name": "S31",
+  "target_class": "aminoquinoline Schiff base",
+  "starting_materials": [
+    "aminoquinoline derivative",
+    "aldehyde derivative"
+  ],
+  "solvent": "ethanol",
+  "temperature": "reflux",
+  "reaction_time": "4 h",
+  "catalyst_or_acid": null,
+  "base": null,
+  "atmosphere": null,
+  "workup": "cooled and filtered",
+  "purification": "recrystallization",
+  "yield_percent": null,
+  "observations": [
+    "orange solid",
+    "poor solubility"
+  ],
+  "constraints": [
+    "Use reagents already available in the laboratory"
+  ]
+}

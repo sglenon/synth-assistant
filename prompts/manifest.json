@@ -1,0 +1,26 @@
+{
+  "extract_synthesis": {
+    "version": "1.0.0",
+    "path": "v1/extract_synthesis.md"
+  },
+  "extract_characterization": {
+    "version": "1.0.0",
+    "path": "v1/extract_characterization.md"
+  },
+  "extract_rationale": {
+    "version": "1.0.0",
+    "path": "v1/extract_rationale.md"
+  },
+  "summarize_paper": {
+    "version": "1.0.0",
+    "path": "v1/summarize_paper.md"
+  },
+  "compare_experiment": {
+    "version": "1.0.0",
+    "path": "v1/compare_experiment.md"
+  },
+  "propose_next_experiments": {
+    "version": "1.0.0",
+    "path": "v1/propose_next_experiments.md"
+  }
+}
