@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import shutil
 from pathlib import Path
 
 import typer
@@ -94,6 +95,38 @@ def optimize_command(
         )
     )
     console.print(f"Saved recommendations to [bold]{path}[/bold]")
+
+
+@app.command("topic")
+def topic_command(
+    text: str | None = typer.Argument(None, help="New topic text. Omit to print current topic."),
+    root_dir: Path = typer.Option(Path.cwd(), exists=True, file_okay=False),
+) -> None:
+    topic_file = root_dir.resolve() / "input" / "research-topic" / "topic.md"
+    if text is None:
+        if topic_file.exists():
+            console.print(topic_file.read_text(encoding="utf-8").strip())
+        else:
+            console.print("[yellow]No topic file found. Run chemxai-lit init first.[/yellow]")
+    else:
+        topic_file.parent.mkdir(parents=True, exist_ok=True)
+        topic_file.write_text(text.strip() + "\n", encoding="utf-8")
+        console.print(f"Topic updated: [bold]{text.strip()}[/bold]")
+
+
+@app.command("upload")
+def upload_command(
+    pdf: Path = typer.Argument(..., exists=True, dir_okay=False, help="PDF file to upload."),
+    root_dir: Path = typer.Option(Path.cwd(), exists=True, file_okay=False),
+) -> None:
+    if pdf.suffix.lower() != ".pdf":
+        console.print(f"[red]Expected a .pdf file, got: {pdf.suffix}[/red]")
+        raise typer.Exit(1)
+    dest_dir = root_dir.resolve() / "input" / "papers"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / pdf.name
+    shutil.copy2(pdf, dest)
+    console.print(f"Uploaded [bold]{pdf.name}[/bold] → input/papers/")
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ async def compare_experiment(
         ),
         model=settings.reasoning_model,
     )
-    result.your_conditions = experiment.model_dump(mode="json")
+    result.your_conditions = experiment
 
     output_dir = settings.root_dir / "output" / "comparisons"
     output_dir.mkdir(parents=True, exist_ok=True)

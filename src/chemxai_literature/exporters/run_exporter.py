@@ -19,8 +19,6 @@ class RunExporter:
         "raw-rationale-output",
         "raw-research-output",
         "synthesis-database",
-        "comparison-reports",
-        "optimal-parameters",
     )
 
     def __init__(self, run_dir: Path):

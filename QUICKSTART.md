@@ -37,11 +37,19 @@ Add your OpenAI API key to `.env`:
 OPENAI_API_KEY=sk-...
 ```
 
-## 3. Add your papers
+## 3. Set your topic and add papers
 
-Drop PDF files into `input/papers/`.
+```bash
+chemxai-lit topic "Synthesis of Schiff base ligands for Cu(II) detection"
+```
 
-Edit the research topic in `input/research-topic/topic.md` to match your area of interest.
+Upload PDFs from anywhere on disk:
+
+```bash
+chemxai-lit upload /path/to/paper.pdf
+```
+
+Or drop files directly into `input/papers/` and edit `input/research-topic/topic.md` by hand.
 
 ## 4. Run
 
@@ -84,6 +92,25 @@ make extract  PAPERS_DIR=input/my-batch
 make compare  EXPERIMENT=input/experimental-results/s32.json
 make optimize COMPARISON=output/comparisons/my_comparison.json
 ```
+
+## Claude Code / MCP integration
+
+Register the MCP server so Claude Code can drive the tool conversationally. Add to `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "chemxai": {
+      "command": "/path/to/synth-assistant/.venv/bin/chemxai-mcp",
+      "env": {
+        "CHEMXAI_ROOT": "/path/to/synth-assistant"
+      }
+    }
+  }
+}
+```
+
+Once registered, you can ask Claude Code to set the topic, upload files, run extraction, compare results, and query the database — all in plain language.
 
 ## Other commands
 

@@ -7,11 +7,26 @@ from pydantic import BaseModel, ConfigDict, Field
 from .base import BaseOutput
 
 
+class ConditionParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    solvent: str | None = None
+    temperature: str | None = None
+    reaction_time: str | None = None
+    catalyst_or_acid: str | None = None
+    base: str | None = None
+    atmosphere: str | None = None
+    workup: str | None = None
+    purification: str | None = None
+    starting_materials: list[str] = Field(default_factory=list)
+    notes: str | None = None
+
+
 class RecommendedCondition(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     rank: int = Field(ge=1)
-    condition: dict
+    condition: ConditionParams
     reason: str
     supporting_synthesis_ids: list[str] = Field(default_factory=list)
     safety_or_feasibility_notes: list[str] = Field(default_factory=list)

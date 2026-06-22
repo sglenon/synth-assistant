@@ -65,17 +65,26 @@ data/
 > **Note:** `input/`, `output/`, and `data/` are listed in `.gitignore`.
 > They are never committed. Recreate them with `chemxai-lit init` (or `make init`) on each new machine.
 
-## 3. Add a topic
+## 3. Set a topic
 
-Edit `input/research-topic/topic.md`, for example:
+Print or update the research topic without editing the file directly:
 
-```markdown
-Synthesis of new aminoquinoline-derived Schiff bases for optical detection of Cu(II).
-Prioritize condensation conditions, donor atoms, metal selectivity, UV-Vis response,
-fluorescence response, Job's plots, and reported limitations.
+```bash
+chemxai-lit topic                                    # print current topic
+chemxai-lit topic "Synthesis of Schiff base ligands for Cu(II) detection"
 ```
 
+Or edit `input/research-topic/topic.md` directly.
+
 ## 4. Add PDFs and run
+
+Copy a PDF into the input folder from anywhere on disk:
+
+```bash
+chemxai-lit upload /path/to/paper.pdf
+```
+
+Then extract:
 
 ```bash
 chemxai-lit extract \
@@ -153,7 +162,44 @@ chemxai-lit optimize --comparison-json output/comparisons/<file>.json
 Recommendations are constrained to the supplied literature records. They are hypotheses for
 human review, not autonomous laboratory instructions.
 
-## 8. Test
+## 8. Claude Code / MCP integration
+
+The package ships an MCP server that lets Claude Code (or any MCP client) drive the tool conversationally.
+
+**Register the server** — add to `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "chemxai": {
+      "command": "/path/to/synth-assistant/.venv/bin/chemxai-mcp",
+      "env": {
+        "CHEMXAI_ROOT": "/path/to/synth-assistant"
+      }
+    }
+  }
+}
+```
+
+Replace both paths with the absolute path to your local clone.
+
+**Available tools** exposed over MCP:
+
+| Tool | Description |
+|------|-------------|
+| `get_topic` / `set_topic` | Read or update the research topic |
+| `upload_paper` / `list_papers` | Stage PDFs for extraction |
+| `run_extract` | Run the 7-stage extraction pipeline |
+| `run_compare` | Compare an experiment against literature |
+| `run_optimize` | Generate ranked next-experiment recommendations |
+| `query_literature` | Browse synthesis records from the database |
+| `get_status` | Overview: topic, staged PDFs, DB record count, latest run |
+
+Once registered, Claude Code can call these tools directly. For example:
+
+> "Set the topic to Schiff base Cu(II) sensors, upload paper.pdf, then run extraction."
+
+## 9. Test
 
 ```bash
 pytest -q

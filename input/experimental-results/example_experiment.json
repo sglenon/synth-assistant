@@ -2,21 +2,20 @@
   "compound_name": "S31",
   "target_class": "aminoquinoline Schiff base",
   "starting_materials": [
-    "aminoquinoline derivative",
-    "aldehyde derivative"
+    "8-aminoquinoline (2 mmol, 0.2908 g)",
+    "3-formyl-chromone (4 mmol, 0.6982 g)"
   ],
-  "solvent": "ethanol",
-  "temperature": "reflux",
-  "reaction_time": "4 h",
+  "solvent": "ethanol (10.0 mL)",
+  "temperature": "80°C",
+  "reaction_time": "10 days",
   "catalyst_or_acid": null,
   "base": null,
-  "atmosphere": null,
-  "workup": "cooled and filtered",
+  "atmosphere": "closed 20-mL vial",
+  "workup": "cooled to 40°C across 4 days",
   "purification": "recrystallization",
   "yield_percent": null,
   "observations": [
-    "orange solid",
-    "poor solubility"
+    "yellow-orange opaque acyclic prismatic crystals"
   ],
   "constraints": [
     "Use reagents already available in the laboratory"
