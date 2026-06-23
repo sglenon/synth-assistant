@@ -70,6 +70,28 @@ class LiteratureDatabase:
 
                 CREATE INDEX IF NOT EXISTS idx_synthesis_compound
                 ON synthesis_conditions(compound_name);
+
+                CREATE TABLE IF NOT EXISTS experimental_batches (
+                    batch_id TEXT PRIMARY KEY,
+                    procedure_id TEXT NOT NULL,
+                    reagent_lots_json TEXT NOT NULL DEFAULT '{}',
+                    exact_masses_json TEXT NOT NULL DEFAULT '{}',
+                    solvent_volume_ml REAL NOT NULL DEFAULT 0.0,
+                    temperature_c REAL NOT NULL DEFAULT 0.0,
+                    reaction_time_hours REAL NOT NULL DEFAULT 0.0,
+                    observations TEXT NOT NULL DEFAULT '',
+                    isolated_mass_mg REAL NOT NULL DEFAULT 0.0,
+                    yield_percent REAL,
+                    powder_color TEXT NOT NULL DEFAULT '',
+                    ftir_filename TEXT NOT NULL DEFAULT '',
+                    deviations TEXT NOT NULL DEFAULT '',
+                    operator_notes TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY(procedure_id) REFERENCES synthesis_conditions(id)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_batches_procedure
+                ON experimental_batches(procedure_id);
                 """
             )
 
