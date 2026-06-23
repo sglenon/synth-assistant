@@ -1,0 +1,210 @@
+{
+  "paper": {
+    "id": "c9d057e1-182a-41ac-81fb-6a37126cc723",
+    "output_type": "parsed_paper",
+    "paper_id": "paper_sample",
+    "source_file": "sample_paper.pdf",
+    "created_at": "2026-06-23T17:38:56.496592Z",
+    "confidence_score": null,
+    "title": "Synthesis of Schiff Base Ligands for Metal Sensing",
+    "authors": [
+      "Smith, J.",
+      "Doe, A."
+    ],
+    "year": 2023,
+    "doi": "10.1000/test.001",
+    "page_segments": [
+      {
+        "page": 1,
+        "text": "Abstract\nA new Schiff base ligand L1 was prepared and studied.",
+        "labels": [
+          "metadata",
+          "abstract",
+          "synthesis_procedure"
+        ],
+        "ocr_required": false
+      },
+      {
+        "page": 2,
+        "text": "Introduction\nSchiff base ligands are important in coordination chemistry.",
+        "labels": [
+          "introduction",
+          "synthesis_procedure"
+        ],
+        "ocr_required": false
+      },
+      {
+        "page": 3,
+        "text": "Experimental\nSynthesis of L1: 2-aminophenol (1 mmol) and salicylaldehyde (1 mmol) were dissolved in ethanol (20 mL). T",
+        "labels": [
+          "synthesis_procedure"
+        ],
+        "ocr_required": false
+      },
+      {
+        "page": 4,
+        "text": "Characterization\nIR (KBr): 3300 cm-1 (N-H), 1620 cm-1 (C=N). 1H NMR (400 MHz, DMSO-d6): delta 8.3 (s, 1H, CH=N).",
+        "labels": [
+          "characterization"
+        ],
+        "ocr_required": false
+      },
+      {
+        "page": 5,
+        "text": "Conclusion\nCompound L1 shows selective sensing for Cu(II).",
+        "labels": [
+          "metal_binding_study",
+          "conclusion"
+        ],
+        "ocr_required": false
+      }
+    ]
+  },
+  "summary": {
+    "id": "559f016c-f4e8-4644-82a4-6dd3fe26412f",
+    "output_type": "paper_summary",
+    "paper_id": "paper_sample",
+    "source_file": "sample_paper.pdf",
+    "created_at": "2026-06-23T17:38:56.476047Z",
+    "confidence_score": null,
+    "title": "Synthesis of Schiff Base Ligands for Metal Sensing",
+    "authors": [
+      "Smith, J.",
+      "Doe, A."
+    ],
+    "year": 2023,
+    "doi": "10.1000/test.001",
+    "compound_or_system": "L1 Schiff base",
+    "synthesis_route": "Condensation of amine and aldehyde in ethanol",
+    "conditions_used": null,
+    "characterization_confirmation": null,
+    "metal_sensing_behavior": null,
+    "author_rationale": null,
+    "relevance_to_project": null,
+    "things_to_try": [],
+    "things_to_avoid": [],
+    "synthesis_ids": [
+      "e0f7aae6-215b-4d64-b54b-e1b21295fe9a"
+    ],
+    "characterization_ids": [
+      "5e144037-8c78-4fa4-bd1d-c22a414750f5"
+    ],
+    "rationale_ids": [
+      "47503952-3513-4116-ab6f-cd1449c93da1"
+    ],
+    "source_pages": [
+      3,
+      4,
+      5
+    ]
+  },
+  "compounds": [
+    {
+      "compound_name": "L1",
+      "paper_id": "paper_sample",
+      "synthesis": {
+        "id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
+        "output_type": "synthesis_parameters",
+        "paper_id": "paper_sample",
+        "source_file": "sample_paper.pdf",
+        "created_at": "2026-06-23T17:38:56.475657Z",
+        "confidence_score": null,
+        "compound_name": "L1",
+        "target_class": null,
+        "reaction_type": null,
+        "starting_materials": [],
+        "amine_component": null,
+        "aldehyde_or_ketone_component": null,
+        "solvent": "ethanol",
+        "catalyst_or_acid": null,
+        "base": null,
+        "temperature": "reflux",
+        "reaction_time": "4 h",
+        "atmosphere": null,
+        "imine_formation_condition": null,
+        "water_removal_strategy": null,
+        "workup": null,
+        "purification": null,
+        "recrystallization_solvent": null,
+        "yield_percent": 78.5,
+        "physical_description": null,
+        "melting_point": null,
+        "metal_screening": [],
+        "binding_site_rationale": null,
+        "colorimetric_response": null,
+        "notes": null,
+        "characterization_id": "5e144037-8c78-4fa4-bd1d-c22a414750f5",
+        "rationale_id": "47503952-3513-4116-ab6f-cd1449c93da1",
+        "source_pages": [
+          3
+        ],
+        "evidence": [
+          {
+            "page": 3,
+            "section": "synthesis_procedure",
+            "quote": "The mixture was refluxed in ethanol for 4 h. Yield 78%."
+          }
+        ]
+      },
+      "characterization": {
+        "id": "5e144037-8c78-4fa4-bd1d-c22a414750f5",
+        "output_type": "characterization",
+        "paper_id": "paper_sample",
+        "source_file": "sample_paper.pdf",
+        "created_at": "2026-06-23T17:38:56.475824Z",
+        "confidence_score": null,
+        "compound_name": "L1",
+        "ftir": [
+          "3300 cm-1 (N-H)",
+          "1620 cm-1 (C=N)"
+        ],
+        "nmr_1h": [],
+        "nmr_13c": [],
+        "ms": [],
+        "elemental_analysis": [],
+        "uv_vis": [],
+        "fluorescence": [],
+        "pxrd": [],
+        "single_crystal_xrd": [],
+        "melting_point": null,
+        "synthesis_id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
+        "source_pages": [
+          4
+        ],
+        "evidence": [
+          {
+            "page": 4,
+            "section": "characterization",
+            "quote": "IR (KBr): 3300 cm-1 (N-H), 1620 cm-1 (C=N)."
+          }
+        ]
+      },
+      "rationale": {
+        "id": "47503952-3513-4116-ab6f-cd1449c93da1",
+        "output_type": "rationale",
+        "paper_id": "paper_sample",
+        "source_file": "sample_paper.pdf",
+        "created_at": "2026-06-23T17:38:56.475940Z",
+        "confidence_score": null,
+        "compound_name": "L1",
+        "ligand_design": "Schiff base with N,O donor set",
+        "donor_atoms": [
+          "N",
+          "O"
+        ],
+        "expected_binding_mode": null,
+        "metal_selectivity_reason": null,
+        "optical_response_reason": null,
+        "synthetic_condition_reason": null,
+        "limitations_or_failed_approaches": [],
+        "synthesis_id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
+        "evidence": [],
+        "source_pages": [
+          5
+        ]
+      },
+      "comparison": null,
+      "optimization": null
+    }
+  ]
+}

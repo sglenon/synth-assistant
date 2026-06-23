@@ -1,0 +1,17 @@
+[
+  {
+    "paper_id": "paper_fixture_001",
+    "source_file": "sample_paper.pdf",
+    "title": "Synthesis of Schiff Base Ligands for Metal Sensing",
+    "authors": ["Smith, J.", "Doe, A."],
+    "year": 2023,
+    "doi": "10.1000/test.001",
+    "compound_name": "L1",
+    "solvent": "ethanol",
+    "temperature": "reflux",
+    "reaction_time": "4 h",
+    "yield_percent": 78.5,
+    "evidence_page": 3,
+    "evidence_quote": "The mixture was refluxed in ethanol for 4 h. Yield 78.5%."
+  }
+]
