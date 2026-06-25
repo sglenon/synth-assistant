@@ -74,7 +74,10 @@ class ManuscriptGenerator:
         self._batches: list[dict[str, Any]] = self._load_records(batches_path) or []
         self._ftir_results: dict[str, Any] = self._load_json(ftir_results_path) or {}
         self._config: dict[str, Any] = self._load_json(config_path) or {}
-        self._manifest_df: pd.DataFrame = self._load_dataframe(manifest_path) or pd.DataFrame()
+        manifest_df = self._load_dataframe(manifest_path)
+        self._manifest_df: pd.DataFrame = (
+            manifest_df if manifest_df is not None else pd.DataFrame()
+        )
         self._error_analysis: dict[str, Any] = self._load_json(error_analysis_path) or {}
 
     # ------------------------------------------------------------------
