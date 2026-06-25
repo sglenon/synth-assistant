@@ -144,6 +144,11 @@ class LiteratureDatabase:
                 )
 
     @staticmethod
+    def _synthesis_db_id(synthesis: SynthesisParameterOutput) -> str:
+        paper_id = synthesis.paper_id or ""
+        return f"{paper_id}:{synthesis.id}" if paper_id else synthesis.id
+
+    @staticmethod
     def _upsert_synthesis(
         connection: sqlite3.Connection,
         synthesis: SynthesisParameterOutput,
@@ -179,17 +184,17 @@ class LiteratureDatabase:
                 confidence_score=excluded.confidence_score
             """,
             (
-                synthesis.id,
+                LiteratureDatabase._synthesis_db_id(synthesis),
                 synthesis.paper_id or "",
                 synthesis.source_file,
                 synthesis.compound_name,
                 synthesis.target_class,
-                synthesis.amine_component,
-                synthesis.aldehyde_or_ketone_component,
+                synthesis.organic.precursor_a if synthesis.organic else None,
+                synthesis.organic.precursor_b if synthesis.organic else None,
                 synthesis.solvent,
                 synthesis.temperature,
                 synthesis.reaction_time,
-                synthesis.catalyst_or_acid,
+                synthesis.catalyst_or_additive,
                 synthesis.base,
                 synthesis.atmosphere,
                 json.dumps(molar_ratio, ensure_ascii=False),
@@ -198,9 +203,9 @@ class LiteratureDatabase:
                 synthesis.yield_percent,
                 synthesis.physical_description,
                 synthesis.melting_point,
-                json.dumps(synthesis.metal_screening, ensure_ascii=False),
-                synthesis.binding_site_rationale,
-                synthesis.colorimetric_response,
+                json.dumps([], ensure_ascii=False),
+                None,
+                None,
                 rationale_summary,
                 json.dumps(synthesis.source_pages),
                 synthesis.confidence_score,
