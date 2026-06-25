@@ -20,6 +20,11 @@ class CharacterizationOutput(BaseOutput):
     fluorescence: list[str] = Field(default_factory=list)
     pxrd: list[str] = Field(default_factory=list)
     single_crystal_xrd: list[str] = Field(default_factory=list)
+    tga_dsc: list[str] = Field(default_factory=list)
+    sem_tem: list[str] = Field(default_factory=list)
+    bet_surface_area: list[str] = Field(default_factory=list)
+    magnetic_moment: list[str] = Field(default_factory=list)
+    xps: list[str] = Field(default_factory=list)
     melting_point: str | None = None
     synthesis_id: str | None = None
     source_pages: list[int] = Field(default_factory=list)
