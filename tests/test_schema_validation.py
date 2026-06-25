@@ -221,3 +221,31 @@ class TestDatabaseRoundTrip:
         db.upsert_record(record)  # second upsert must not duplicate
         rows = db.list_syntheses()
         assert len(rows) == 1
+
+    def test_same_synthesis_id_from_different_papers_does_not_collide(self, tmp_path: Path):
+        db = LiteratureDatabase(tmp_path / "collisions.sqlite")
+
+        for paper_id, compound_name in (("paper_001", "L1"), ("paper_002", "L2")):
+            synthesis = SynthesisParameterOutput(
+                id="synthesis_1",
+                paper_id=paper_id,
+                source_file=f"{paper_id}.pdf",
+                compound_name=compound_name,
+                solvent="ethanol",
+            )
+            record = LiteratureRecord(
+                paper=ParsedPaperOutput(paper_id=paper_id, source_file=f"{paper_id}.pdf"),
+                summary=PaperSummaryOutput(paper_id=paper_id, source_file=f"{paper_id}.pdf"),
+                compounds=[
+                    CompoundRecord(
+                        paper_id=paper_id,
+                        compound_name=compound_name,
+                        synthesis=synthesis,
+                    )
+                ],
+            )
+            db.upsert_record(record)
+
+        rows = db.list_syntheses()
+        assert len(rows) == 2
+        assert {row["paper_id"] for row in rows} == {"paper_001", "paper_002"}

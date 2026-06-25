@@ -1,10 +1,10 @@
 {
   "paper": {
-    "id": "c9d057e1-182a-41ac-81fb-6a37126cc723",
+    "id": "d93745b9-cde5-4305-b3ac-7f556a43fdbe",
     "output_type": "parsed_paper",
     "paper_id": "paper_sample",
     "source_file": "sample_paper.pdf",
-    "created_at": "2026-06-23T17:38:56.496592Z",
+    "created_at": "2026-06-25T03:37:40.844243Z",
     "confidence_score": null,
     "title": "Synthesis of Schiff Base Ligands for Metal Sensing",
     "authors": [
@@ -29,7 +29,8 @@
         "text": "Introduction\nSchiff base ligands are important in coordination chemistry.",
         "labels": [
           "introduction",
-          "synthesis_procedure"
+          "synthesis_procedure",
+          "coordination_study"
         ],
         "ocr_required": false
       },
@@ -61,11 +62,11 @@
     ]
   },
   "summary": {
-    "id": "559f016c-f4e8-4644-82a4-6dd3fe26412f",
+    "id": "7184409d-0776-4d64-b99c-56bc004d2509",
     "output_type": "paper_summary",
     "paper_id": "paper_sample",
     "source_file": "sample_paper.pdf",
-    "created_at": "2026-06-23T17:38:56.476047Z",
+    "created_at": "2026-06-25T03:37:40.822638Z",
     "confidence_score": null,
     "title": "Synthesis of Schiff Base Ligands for Metal Sensing",
     "authors": [
@@ -84,13 +85,13 @@
     "things_to_try": [],
     "things_to_avoid": [],
     "synthesis_ids": [
-      "e0f7aae6-215b-4d64-b54b-e1b21295fe9a"
+      "2f26df4d-d2dc-4bc9-9fad-82bc58d45de3"
     ],
     "characterization_ids": [
-      "5e144037-8c78-4fa4-bd1d-c22a414750f5"
+      "11e2194e-fa89-4bd6-be4d-aad9d182b39f"
     ],
     "rationale_ids": [
-      "47503952-3513-4116-ab6f-cd1449c93da1"
+      "9af02a73-b391-442c-b434-11acaa5b0113"
     ],
     "source_pages": [
       3,
@@ -103,38 +104,35 @@
       "compound_name": "L1",
       "paper_id": "paper_sample",
       "synthesis": {
-        "id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
-        "output_type": "synthesis_parameters",
+        "id": "2f26df4d-d2dc-4bc9-9fad-82bc58d45de3",
+        "output_type": "synthesis",
         "paper_id": "paper_sample",
         "source_file": "sample_paper.pdf",
-        "created_at": "2026-06-23T17:38:56.475657Z",
+        "created_at": "2026-06-25T03:37:40.822187Z",
         "confidence_score": null,
+        "reaction_class": null,
         "compound_name": "L1",
         "target_class": null,
-        "reaction_type": null,
         "starting_materials": [],
-        "amine_component": null,
-        "aldehyde_or_ketone_component": null,
         "solvent": "ethanol",
-        "catalyst_or_acid": null,
+        "solvent_volume": null,
+        "catalyst_or_additive": null,
         "base": null,
+        "atmosphere": null,
         "temperature": "reflux",
         "reaction_time": "4 h",
-        "atmosphere": null,
-        "imine_formation_condition": null,
-        "water_removal_strategy": null,
+        "stoichiometry_note": null,
         "workup": null,
         "purification": null,
-        "recrystallization_solvent": null,
         "yield_percent": 78.5,
         "physical_description": null,
         "melting_point": null,
-        "metal_screening": [],
-        "binding_site_rationale": null,
-        "colorimetric_response": null,
         "notes": null,
-        "characterization_id": "5e144037-8c78-4fa4-bd1d-c22a414750f5",
-        "rationale_id": "47503952-3513-4116-ab6f-cd1449c93da1",
+        "organic": null,
+        "metal_complex": null,
+        "inorganic": null,
+        "characterization_id": "11e2194e-fa89-4bd6-be4d-aad9d182b39f",
+        "rationale_id": "9af02a73-b391-442c-b434-11acaa5b0113",
         "source_pages": [
           3
         ],
@@ -147,11 +145,11 @@
         ]
       },
       "characterization": {
-        "id": "5e144037-8c78-4fa4-bd1d-c22a414750f5",
+        "id": "11e2194e-fa89-4bd6-be4d-aad9d182b39f",
         "output_type": "characterization",
         "paper_id": "paper_sample",
         "source_file": "sample_paper.pdf",
-        "created_at": "2026-06-23T17:38:56.475824Z",
+        "created_at": "2026-06-25T03:37:40.822367Z",
         "confidence_score": null,
         "compound_name": "L1",
         "ftir": [
@@ -166,8 +164,13 @@
         "fluorescence": [],
         "pxrd": [],
         "single_crystal_xrd": [],
+        "tga_dsc": [],
+        "sem_tem": [],
+        "bet_surface_area": [],
+        "magnetic_moment": [],
+        "xps": [],
         "melting_point": null,
-        "synthesis_id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
+        "synthesis_id": "2f26df4d-d2dc-4bc9-9fad-82bc58d45de3",
         "source_pages": [
           4
         ],
@@ -180,11 +183,11 @@
         ]
       },
       "rationale": {
-        "id": "47503952-3513-4116-ab6f-cd1449c93da1",
+        "id": "9af02a73-b391-442c-b434-11acaa5b0113",
         "output_type": "rationale",
         "paper_id": "paper_sample",
         "source_file": "sample_paper.pdf",
-        "created_at": "2026-06-23T17:38:56.475940Z",
+        "created_at": "2026-06-25T03:37:40.822497Z",
         "confidence_score": null,
         "compound_name": "L1",
         "ligand_design": "Schiff base with N,O donor set",
@@ -197,7 +200,7 @@
         "optical_response_reason": null,
         "synthetic_condition_reason": null,
         "limitations_or_failed_approaches": [],
-        "synthesis_id": "e0f7aae6-215b-4d64-b54b-e1b21295fe9a",
+        "synthesis_id": "2f26df4d-d2dc-4bc9-9fad-82bc58d45de3",
         "evidence": [],
         "source_pages": [
           5

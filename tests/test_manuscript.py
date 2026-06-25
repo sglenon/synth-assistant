@@ -468,6 +468,24 @@ class TestManuscriptGenerator:
         manuscript = gen.generate_manuscript(tmp_path / "out")
         assert "91.0%" in manuscript
 
+    def test_generate_with_manifest_csv(self, tmp_path: Path) -> None:
+        manifest = pd.DataFrame(
+            {
+                "paper_id": ["p1", "p2"],
+                "source_file": ["p1.pdf", "p2.pdf"],
+                "inclusion_status": ["pending", "included"],
+            }
+        )
+        manifest_path = tmp_path / "manifest.csv"
+        manifest.to_csv(manifest_path, index=False)
+
+        gen = ManuscriptGenerator(manifest_path=manifest_path)
+        gen.generate_manuscript(tmp_path / "out")
+
+        table = pd.read_csv(tmp_path / "out" / "tables" / "table_1_corpus_summary.csv")
+        total = table.loc[table["Metric"] == "Total papers ingested", "Value"].iloc[0]
+        assert total == 2
+
     def test_generate_markdown_structure(self, tmp_path: Path) -> None:
         gen = ManuscriptGenerator()
         manuscript = gen.generate_manuscript(tmp_path)
