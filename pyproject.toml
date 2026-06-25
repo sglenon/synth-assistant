@@ -21,6 +21,7 @@ dependencies = [
     "numpy>=1.26",
     "scipy>=1.13",
     "matplotlib>=3.8",
+    "mcp>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -32,6 +33,7 @@ dev = [
 
 [project.scripts]
 chemxai-lit = "chemxai_literature.cli:app"
+chemxai-mcp = "chemxai_literature.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
