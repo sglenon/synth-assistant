@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import enum
 from datetime import datetime, timezone
 from enum import StrEnum
-from typing import Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -10,6 +10,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 def utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+class ReactionClass(str, enum.Enum):
+    ORGANIC_TWO_PRECURSOR = "organic_two_precursor"
+    METAL_COMPLEX = "metal_complex"
+    INORGANIC = "inorganic"
 
 
 class SectionLabel(StrEnum):
@@ -26,6 +32,10 @@ class SectionLabel(StrEnum):
     CONCLUSION = "conclusion"
     REFERENCES = "references"
     UNKNOWN = "unknown"
+    COORDINATION_STUDY = "coordination_study"
+    CRYSTAL_STRUCTURE = "crystal_structure"
+    INORGANIC_SYNTHESIS = "inorganic_synthesis"
+    SUPPORTING_INFORMATION = "supporting_information"
 
 
 class Evidence(BaseModel):
