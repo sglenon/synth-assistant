@@ -10,12 +10,15 @@ BATCH_LABELS: dict[str, set[SectionLabel]] = {
     "synthesis": {
         SectionLabel.SYNTHESIS_PROCEDURE,
         SectionLabel.CHARACTERIZATION,
+        SectionLabel.INORGANIC_SYNTHESIS,
+        SectionLabel.COORDINATION_STUDY,
     },
     "characterization": {
         SectionLabel.CHARACTERIZATION,
         SectionLabel.SYNTHESIS_PROCEDURE,
         SectionLabel.PHOTOPHYSICAL_STUDY,
         SectionLabel.METAL_BINDING_STUDY,
+        SectionLabel.CRYSTAL_STRUCTURE,
     },
     "rationale": {
         SectionLabel.ABSTRACT,

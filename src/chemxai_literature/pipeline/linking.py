@@ -1,22 +1,20 @@
 from __future__ import annotations
 
 import re
+from typing import TypeVar
 
 from chemxai_literature.schemas.characterization import CharacterizationOutput
 from chemxai_literature.schemas.rationale import RationaleOutput
 from chemxai_literature.schemas.records import CompoundRecord, LiteratureRecord
 from chemxai_literature.schemas.synthesis import SynthesisParameterOutput
 
+MatchT = TypeVar("MatchT")
+
 
 def normalize_compound_name(name: str | None) -> str:
     if not name:
         return ""
     return re.sub(r"[^a-z0-9]+", "", name.lower())
-
-
-from typing import TypeVar
-
-MatchT = TypeVar("MatchT")
 
 
 def _find_single_match(

@@ -99,6 +99,34 @@ class SectionClassifier:
             r"^\s*references\b",
             r"^\s*bibliography\b",
         ),
+        SectionLabel.COORDINATION_STUDY: (
+            r"\bcomplex\b",
+            r"\bcoordination compound\b",
+            r"\bmetal complex\b",
+            r"\bcoordinat",
+        ),
+        SectionLabel.CRYSTAL_STRUCTURE: (
+            r"\bcrystal data\b",
+            r"\brefinement\b",
+            r"\bsingle.crystal\b",
+            r"\bx-ray structure\b",
+            r"\bortep\b",
+        ),
+        SectionLabel.INORGANIC_SYNTHESIS: (
+            r"\bsol-gel\b",
+            r"\bhydrothermal\b",
+            r"\bsolvothermal\b",
+            r"\bcalcin",
+            r"\bautoclave\b",
+            r"\bsolid.state\b",
+            r"\bco-precipitation\b",
+            r"\bannealing\b",
+        ),
+        SectionLabel.SUPPORTING_INFORMATION: (
+            r"\bsupporting information\b",
+            r"\bsupplementary\b",
+            r"\bappendix\b",
+        ),
     }
 
     def classify(self, paper: ParsedPaperOutput) -> ParsedPaperOutput:
