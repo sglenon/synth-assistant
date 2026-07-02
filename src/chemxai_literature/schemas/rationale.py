@@ -18,6 +18,9 @@ class RationaleOutput(BaseOutput):
     ligand_design: str | None = None
     donor_atoms: list[str] = Field(default_factory=list)
     expected_binding_mode: str | None = None
+    metal_screening: list[str] = Field(default_factory=list)
+    binding_site_rationale: str | None = None
+    colorimetric_response: str | None = None
     metal_selectivity_reason: str | None = None
     optical_response_reason: str | None = None
     synthetic_condition_reason: str | None = None

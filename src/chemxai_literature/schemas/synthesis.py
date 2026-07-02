@@ -92,6 +92,39 @@ class SynthesisBase(BaseOutput):
     def unique_sorted_pages(cls, value: list[int]) -> list[int]:
         return sorted({page for page in value if page >= 1})
 
+    @field_validator("output_type", mode="before")
+    @classmethod
+    def normalize_output_type(cls, value: str) -> str:
+        if value in (None, "", "synthesis_parameters"):
+            return "synthesis"
+        return value
+
+    @property
+    def reaction_type(self) -> str | None:
+        return self.reaction_class.value if self.reaction_class else None
+
+    @property
+    def amine_component(self) -> str | None:
+        return self.organic.precursor_a if self.organic else None
+
+    @property
+    def aldehyde_or_ketone_component(self) -> str | None:
+        return self.organic.precursor_b if self.organic else None
+
+    @property
+    def catalyst_or_acid(self) -> str | None:
+        if self.organic and self.organic.acid_or_catalyst:
+            return self.organic.acid_or_catalyst
+        return self.catalyst_or_additive
+
+    @property
+    def imine_formation_condition(self) -> str | None:
+        return self.organic.condensation_type if self.organic else None
+
+    @property
+    def recrystallization_solvent(self) -> str | None:
+        return self.organic.recrystallization_solvent if self.organic else None
+
 
 class OrganicSynthesis(SynthesisBase):
     reaction_class: Literal[ReactionClass.ORGANIC_TWO_PRECURSOR]  # type: ignore[assignment]
@@ -111,7 +144,7 @@ SynthesisRecord = Annotated[
 ]
 
 
-def build_synthesis_record(base: SynthesisBase) -> SynthesisRecord:
+def build_synthesis_record(base: SynthesisBase) -> SynthesisRecord | SynthesisBase:
     """Convert wire schema output to typed discriminated-union record."""
     data = base.model_dump()
     rc = base.reaction_class
@@ -119,9 +152,8 @@ def build_synthesis_record(base: SynthesisBase) -> SynthesisRecord:
         return OrganicSynthesis.model_validate(data)
     elif rc == ReactionClass.METAL_COMPLEX:
         return MetalComplexSynthesis.model_validate(data)
-    elif rc == ReactionClass.INORGANIC:
+    if rc == ReactionClass.INORGANIC:
         return InorganicSynthesis.model_validate(data)
-    # fallback for None/unknown
     return base  # type: ignore[return-value]
 
 

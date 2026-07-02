@@ -27,13 +27,16 @@ PDF
 ## 1. Setup
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
 ```
 
 Put the API key in `.env`.
+
+If `python3.12` is not available, use `python3.11`. Avoid `python3.14` here because
+the pinned `PyMuPDF==1.24.1` dependency does not build cleanly on it.
 
 ## 2. Initialize folders
 

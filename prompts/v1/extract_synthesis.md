@@ -25,3 +25,4 @@ Set `reaction_class` to null if the synthesis does not clearly fit any class.
 11. `confidence_score` reflects extraction confidence, not confidence that the chemistry will reproduce.
 12. Do not merge different compounds merely because they use the same general procedure.
 13. Fill only the block matching `reaction_class`; set the other two blocks to null.
+14. Do not place metal screening results, binding-site explanations, or colorimetric responses in synthesis output; those belong in rationale extraction.

@@ -5,14 +5,24 @@ import sqlite3
 from pathlib import Path
 
 from chemxai_literature.schemas.records import LiteratureRecord
+from chemxai_literature.schemas.rationale import RationaleOutput
 from chemxai_literature.schemas.synthesis import SynthesisParameterOutput
 
 
 class LiteratureDatabase:
+    _SYNTHESIS_CONDITION_COLUMNS: tuple[tuple[str, str], ...] = (
+        ("reaction_class", "TEXT"),
+        ("metal_salt", "TEXT"),
+        ("metal_ion", "TEXT"),
+        ("inorganic_method", "TEXT"),
+        ("calcination_temperature", "TEXT"),
+    )
+
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path = path
         self._create_tables()
+        self._migrate_tables()
 
     def _connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.path)
@@ -61,6 +71,11 @@ class LiteratureDatabase:
                     rationale_summary TEXT,
                     source_pages_json TEXT NOT NULL,
                     confidence_score REAL,
+                    reaction_class TEXT,
+                    metal_salt TEXT,
+                    metal_ion TEXT,
+                    inorganic_method TEXT,
+                    calcination_temperature TEXT,
                     raw_json TEXT NOT NULL,
                     FOREIGN KEY(paper_id) REFERENCES papers(paper_id)
                 );
@@ -94,6 +109,19 @@ class LiteratureDatabase:
                 ON experimental_batches(procedure_id);
                 """
             )
+
+    def _migrate_tables(self) -> None:
+        with self._connect() as connection:
+            existing = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(synthesis_conditions)")
+            }
+            for column_name, column_type in self._SYNTHESIS_CONDITION_COLUMNS:
+                if column_name in existing:
+                    continue
+                connection.execute(
+                    f"ALTER TABLE synthesis_conditions ADD COLUMN {column_name} {column_type}"
+                )
 
     def upsert_record(self, record: LiteratureRecord) -> None:
         paper = record.paper
@@ -136,6 +164,7 @@ class LiteratureDatabase:
                 self._upsert_synthesis(
                     connection,
                     compound.synthesis,
+                    rationale=compound.rationale,
                     rationale_summary=(
                         compound.rationale.synthetic_condition_reason
                         if compound.rationale
@@ -153,6 +182,7 @@ class LiteratureDatabase:
         connection: sqlite3.Connection,
         synthesis: SynthesisParameterOutput,
         *,
+        rationale: RationaleOutput | None,
         rationale_summary: str | None,
     ) -> None:
         molar_ratio = [
@@ -172,16 +202,43 @@ class LiteratureDatabase:
                 molar_ratio_json, workup, purification, yield_percent, color,
                 melting_point, metal_tested_json, binding_site_rationale,
                 colorimetric_response, rationale_summary, source_pages_json,
-                confidence_score, raw_json
+                confidence_score, reaction_class, metal_salt, metal_ion,
+                inorganic_method, calcination_temperature, raw_json
             ) VALUES (
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                ?, ?, ?, ?, ?, ?
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
             ON CONFLICT(id) DO UPDATE SET
+                paper_id=excluded.paper_id,
+                source_file=excluded.source_file,
+                compound_name=excluded.compound_name,
+                ligand_class=excluded.ligand_class,
+                amine_component=excluded.amine_component,
+                aldehyde_component=excluded.aldehyde_component,
+                solvent=excluded.solvent,
+                temperature=excluded.temperature,
+                reaction_time=excluded.reaction_time,
+                acid_or_catalyst=excluded.acid_or_catalyst,
+                base=excluded.base,
+                atmosphere=excluded.atmosphere,
+                molar_ratio_json=excluded.molar_ratio_json,
+                workup=excluded.workup,
+                purification=excluded.purification,
+                yield_percent=excluded.yield_percent,
+                color=excluded.color,
+                melting_point=excluded.melting_point,
+                metal_tested_json=excluded.metal_tested_json,
+                binding_site_rationale=excluded.binding_site_rationale,
+                colorimetric_response=excluded.colorimetric_response,
                 raw_json=excluded.raw_json,
                 rationale_summary=excluded.rationale_summary,
                 source_pages_json=excluded.source_pages_json,
-                confidence_score=excluded.confidence_score
+                confidence_score=excluded.confidence_score,
+                reaction_class=excluded.reaction_class,
+                metal_salt=excluded.metal_salt,
+                metal_ion=excluded.metal_ion,
+                inorganic_method=excluded.inorganic_method,
+                calcination_temperature=excluded.calcination_temperature
             """,
             (
                 LiteratureDatabase._synthesis_db_id(synthesis),
@@ -203,12 +260,24 @@ class LiteratureDatabase:
                 synthesis.yield_percent,
                 synthesis.physical_description,
                 synthesis.melting_point,
-                json.dumps([], ensure_ascii=False),
-                None,
-                None,
+                json.dumps(
+                    rationale.metal_screening if rationale else [],
+                    ensure_ascii=False,
+                ),
+                rationale.binding_site_rationale if rationale else None,
+                rationale.colorimetric_response if rationale else None,
                 rationale_summary,
                 json.dumps(synthesis.source_pages),
                 synthesis.confidence_score,
+                synthesis.reaction_type,
+                synthesis.metal_complex.metal_salt if synthesis.metal_complex else None,
+                synthesis.metal_complex.metal_ion if synthesis.metal_complex else None,
+                synthesis.inorganic.method if synthesis.inorganic else None,
+                (
+                    synthesis.inorganic.calcination_temperature
+                    if synthesis.inorganic
+                    else None
+                ),
                 synthesis.model_dump_json(),
             ),
         )

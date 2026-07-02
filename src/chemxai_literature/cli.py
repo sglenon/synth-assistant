@@ -15,7 +15,6 @@ from chemxai_literature.workflows import (
     extract_folder,
     optimize_conditions,
 )
-from chemxai_literature.manuscript.orchestrator import ManuscriptGenerator
 
 app = typer.Typer(
     no_args_is_help=True,
@@ -404,6 +403,8 @@ def generate_manuscript_command(
     ),
 ) -> None:
     """Orchestrate full manuscript generation: sections, figures, and tables."""
+    from chemxai_literature.manuscript.orchestrator import ManuscriptGenerator
+
     generator = ManuscriptGenerator(
         metrics_path=metrics_json,
         batches_path=batches_json,

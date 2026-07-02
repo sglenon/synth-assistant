@@ -6,8 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from chemxai_literature.schemas.records import LiteratureRecord
-from chemxai_literature.schemas.synthesis import SynthesisParameterOutput
+from chemxai_literature.schemas.records import CompoundRecord, LiteratureRecord
 
 
 class RunExporter:
@@ -82,17 +81,23 @@ class RunExporter:
 
     def save_combined_syntheses(
         self,
-        syntheses: list[SynthesisParameterOutput],
+        compounds: list[CompoundRecord],
     ) -> None:
         json_path = self.run_dir / "synthesis-database" / "synthesis_parameters.json"
         csv_path = self.run_dir / "synthesis-database" / "synthesis_parameters.csv"
+
+        syntheses = [
+            compound.synthesis
+            for compound in compounds
+            if compound.synthesis is not None
+        ]
 
         self._write_json(
             json_path,
             [item.model_dump(mode="json") for item in syntheses],
         )
 
-        rows = [self._flatten_synthesis(item) for item in syntheses]
+        rows = [self._flatten_synthesis(compound) for compound in compounds]
         if not rows:
             csv_path.write_text("", encoding="utf-8")
             return
@@ -121,7 +126,11 @@ class RunExporter:
         )
 
     @staticmethod
-    def _flatten_synthesis(item: SynthesisParameterOutput) -> dict[str, Any]:
+    def _flatten_synthesis(compound: CompoundRecord) -> dict[str, Any]:
+        item = compound.synthesis
+        rationale = compound.rationale
+        if item is None:
+            raise ValueError("Compound record must include synthesis data for export.")
         return {
             "id": item.id,
             "paper_id": item.paper_id,
@@ -145,9 +154,16 @@ class RunExporter:
             "yield_percent": item.yield_percent,
             "color": item.physical_description,
             "melting_point": item.melting_point,
-            "metal_tested": json.dumps(item.metal_screening, ensure_ascii=False),
-            "binding_site_rationale": item.binding_site_rationale,
-            "colorimetric_response": item.colorimetric_response,
+            "metal_tested": json.dumps(
+                rationale.metal_screening if rationale else [],
+                ensure_ascii=False,
+            ),
+            "binding_site_rationale": (
+                rationale.binding_site_rationale if rationale else None
+            ),
+            "colorimetric_response": (
+                rationale.colorimetric_response if rationale else None
+            ),
             "source_pages": json.dumps(item.source_pages),
             "confidence_score": item.confidence_score,
         }

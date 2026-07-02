@@ -10,3 +10,5 @@ Rules:
 6. Every claim must include a supporting quote and one-based source page.
 7. `compound_name` may be a compound label, ligand family, or system name used by the paper.
 8. Preserve uncertainty words such as "may", "suggests", and "proposed".
+9. Capture reported metal screening panels, binding-site rationale, and colorimetric response here when the authors describe them.
+10. Leave those fields null or empty when the paper reports synthesis only and gives no stated sensing rationale or sensing result.

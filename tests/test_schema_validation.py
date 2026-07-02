@@ -14,9 +14,15 @@ from chemxai_literature.schemas.paper import (
 )
 from chemxai_literature.schemas.records import CompoundRecord, LiteratureRecord
 from chemxai_literature.schemas.synthesis import (
+    InorganicBlock,
+    InorganicSynthesis,
+    MetalComplexBlock,
+    MetalComplexSynthesis,
+    OrganicSynthesis,
     Reagent,
     SynthesisExtractionBatch,
     SynthesisParameterOutput,
+    build_synthesis_record,
 )
 
 
@@ -64,9 +70,13 @@ class TestEvidenceSchema:
 class TestSynthesisParameterOutput:
     def test_minimal_valid_instance(self):
         s = SynthesisParameterOutput()
-        assert s.output_type == "synthesis_parameters"
+        assert s.output_type == "synthesis"
         assert s.compound_name is None
         assert s.evidence == []
+
+    def test_legacy_output_type_is_normalized(self):
+        s = SynthesisParameterOutput(output_type="synthesis_parameters")
+        assert s.output_type == "synthesis"
 
     def test_source_pages_are_sorted_and_unique(self):
         s = SynthesisParameterOutput(source_pages=[5, 3, 3, 1])
@@ -96,9 +106,9 @@ class TestSynthesisParameterOutput:
         """Regression: list defaults must not be shared between instances."""
         first = SynthesisParameterOutput()
         second = SynthesisParameterOutput()
-        first.metal_screening.append("Cu(II)")
-        assert first.metal_screening == ["Cu(II)"]
-        assert second.metal_screening == []
+        first.starting_materials.append(Reagent(name="2-aminophenol"))
+        assert [reagent.name for reagent in first.starting_materials] == ["2-aminophenol"]
+        assert second.starting_materials == []
 
     def test_json_round_trip(self, sample_synthesis):
         raw = sample_synthesis.model_dump_json()
@@ -115,6 +125,39 @@ class TestSynthesisParameterOutput:
     def test_synthesis_extraction_batch_empty_default(self):
         batch = SynthesisExtractionBatch()
         assert batch.syntheses == []
+
+    def test_build_synthesis_record_returns_organic_variant(self):
+        base = SynthesisParameterOutput(
+            reaction_class="organic_two_precursor",
+            organic={"precursor_a": "amine", "precursor_b": "aldehyde"},
+        )
+        record = build_synthesis_record(base)
+        assert isinstance(record, OrganicSynthesis)
+
+    def test_build_synthesis_record_returns_metal_complex_variant(self):
+        base = SynthesisParameterOutput(
+            reaction_class="metal_complex",
+            metal_complex=MetalComplexBlock(metal_salt="Cu(NO3)2", metal_ion="Cu(II)"),
+        )
+        record = build_synthesis_record(base)
+        assert isinstance(record, MetalComplexSynthesis)
+
+    def test_build_synthesis_record_returns_inorganic_variant(self):
+        base = SynthesisParameterOutput(
+            reaction_class="inorganic",
+            inorganic=InorganicBlock(method="sol-gel"),
+        )
+        record = build_synthesis_record(base)
+        assert isinstance(record, InorganicSynthesis)
+
+    def test_build_synthesis_record_returns_base_when_class_missing(self):
+        base = SynthesisParameterOutput()
+        record = build_synthesis_record(base)
+        assert isinstance(record, SynthesisParameterOutput)
+        assert not isinstance(
+            record,
+            (OrganicSynthesis, MetalComplexSynthesis, InorganicSynthesis),
+        )
 
 
 # ---------------------------------------------------------------------------

@@ -12,9 +12,18 @@ SchemaT = TypeVar("SchemaT", bound=BaseModel)
 class OpenAIChatProvider:
     """LangChain-backed provider with Pydantic structured output."""
 
-    def __init__(self, api_key: str, default_model: str):
+    def __init__(
+        self,
+        api_key: str,
+        default_model: str,
+        *,
+        base_url: str | None = None,
+        structured_output_method: str = "json_schema",
+    ):
         self.api_key = api_key
         self.default_model = default_model
+        self.base_url = base_url
+        self.structured_output_method = structured_output_method
 
     async def extract(
         self,
@@ -25,14 +34,15 @@ class OpenAIChatProvider:
         model: str | None = None,
     ) -> tuple[SchemaT, str]:
         chat = ChatOpenAI(
-            api_key=self.api_key,
+            openai_api_key=self.api_key,
             model=model or self.default_model,
+            openai_api_base=self.base_url,
             temperature=0,
             max_retries=2,
         )
         structured = chat.with_structured_output(
             schema,
-            method="json_schema",
+            method=self.structured_output_method,
             include_raw=True,
         )
         result = await structured.ainvoke(

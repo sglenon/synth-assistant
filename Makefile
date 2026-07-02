@@ -1,4 +1,4 @@
-PYTHON      ?= python3
+PYTHON      ?= $(shell command -v python3.12 || command -v python3.11 || command -v python3)
 VENV        := .venv
 BIN         := $(VENV)/bin
 PAPERS_DIR  ?= input/papers
@@ -14,6 +14,8 @@ help:
 	@echo ""
 	@echo "  make setup      — create venv and install dependencies"
 	@echo "  make init       — create input/output/data folder structure"
+	@echo ""
+	@echo "  Using Python    — $(PYTHON)"
 	@echo ""
 	@echo "  make extract    — run full extraction pipeline on input/papers/"
 	@echo "  make compare    — compare experiment JSON against literature"

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import List
 
+from chemxai_literature.schemas.records import CompoundRecord
 from chemxai_literature.schemas.synthesis import SynthesisParameterOutput
 
 
@@ -41,7 +42,7 @@ def _make_anon_id(index: int) -> str:
 
 
 def export_records_to_csv(
-    records: List[SynthesisParameterOutput],
+    records: List[SynthesisParameterOutput | CompoundRecord],
     output_path: Path,
     anon_master_key: dict | None = None,
 ) -> dict:
@@ -77,10 +78,17 @@ def export_records_to_csv(
     # Assign new anon IDs for records not yet in master key
     next_index = len(master_key) + 1
     for record in records:
-        if record.id not in record_to_anon:
+        synthesis = (
+            record.synthesis
+            if isinstance(record, CompoundRecord)
+            else record
+        )
+        if synthesis is None:
+            continue
+        if synthesis.id not in record_to_anon:
             anon_id = _make_anon_id(next_index)
-            master_key[anon_id] = record.id
-            record_to_anon[record.id] = anon_id
+            master_key[anon_id] = synthesis.id
+            record_to_anon[synthesis.id] = anon_id
             next_index += 1
 
     csv_columns = [
@@ -98,11 +106,19 @@ def export_records_to_csv(
         writer.writeheader()
 
         for record in records:
-            anon_id = record_to_anon[record.id]
+            synthesis = (
+                record.synthesis
+                if isinstance(record, CompoundRecord)
+                else record
+            )
+            rationale = record.rationale if isinstance(record, CompoundRecord) else None
+            if synthesis is None:
+                continue
+            anon_id = record_to_anon[synthesis.id]
 
             # Build evidence lookup keyed by field name (best-effort)
             evidence_by_field: dict[str, tuple[int | None, str]] = {}
-            for ev in record.evidence:
+            for ev in synthesis.evidence:
                 # Evidence is not field-keyed in the schema; attach to all fields
                 # using the first evidence entry as a representative citation.
                 if "_page" not in evidence_by_field:
@@ -113,7 +129,12 @@ def export_records_to_csv(
             default_quote = evidence_by_field.get("_quote", "")
 
             for field_name in _SYNTHESIS_FIELDS:
-                raw_value = getattr(record, field_name, None)
+                if field_name == "binding_site_rationale":
+                    raw_value = rationale.binding_site_rationale if rationale else None
+                elif field_name == "colorimetric_response":
+                    raw_value = rationale.colorimetric_response if rationale else None
+                else:
+                    raw_value = getattr(synthesis, field_name, None)
                 extracted_value = "" if raw_value is None else str(raw_value)
 
                 instruction = (
@@ -124,7 +145,7 @@ def export_records_to_csv(
                 writer.writerow(
                     {
                         "anon_id": anon_id,
-                        "paper_id": record.paper_id or "",
+                        "paper_id": synthesis.paper_id or "",
                         "field_name": field_name,
                         "extracted_value": extracted_value,
                         "evidence_page": default_page or "",

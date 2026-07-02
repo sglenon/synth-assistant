@@ -44,7 +44,9 @@ def _make_orchestrator(chat_provider) -> LiteratureOrchestrator:
     """Build a LiteratureOrchestrator with mocked chat and real prompts."""
     settings = Settings(
         root_dir=Path("/tmp"),
-        openai_api_key="test-key-not-used",
+        provider="openai",
+        api_key="test-key-not-used",
+        base_url=None,
         extraction_model="gpt-4o-2024-11-20",
         reasoning_model="gpt-4o-2024-11-20",
         max_context_chars=120_000,
@@ -150,7 +152,7 @@ async def test_output_schema_consistency(
         assert isinstance(synth, SynthesisParameterOutput)
         # Required fields from base schema
         assert synth.id is not None and len(synth.id) > 0
-        assert synth.output_type == "synthesis_parameters"
+        assert synth.output_type == "synthesis"
         assert synth.paper_id == "paper_001"
         # source_pages is a list (may be empty for mocked output)
         assert isinstance(synth.source_pages, list)

@@ -8,6 +8,7 @@ make init
 ```
 
 `make setup` creates the virtual environment and installs dependencies.
+It prefers `python3.12`, then `python3.11`, before falling back to `python3`.
 `make init` creates the `input/`, `output/`, and `data/` folders. These are **gitignored** and must be created locally on every machine.
 
 After `make init` you will have:

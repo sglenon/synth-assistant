@@ -10,7 +10,9 @@ from dotenv import load_dotenv
 @dataclass(frozen=True)
 class Settings:
     root_dir: Path
-    openai_api_key: str
+    provider: str
+    api_key: str
+    base_url: str | None
     extraction_model: str
     reasoning_model: str
     max_context_chars: int
@@ -23,7 +25,9 @@ class Settings:
 
         return cls(
             root_dir=resolved_root,
-            openai_api_key=os.getenv("OPENAI_API_KEY", ""),
+            provider=os.getenv("CHEMXAI_PROVIDER", "openai"),
+            api_key=os.getenv("CHEMXAI_API_KEY") or os.getenv("OPENAI_API_KEY", ""),
+            base_url=os.getenv("CHEMXAI_BASE_URL"),
             extraction_model=os.getenv("CHEMXAI_MODEL", "gpt-4.1-mini"),
             reasoning_model=os.getenv("CHEMXAI_REASONING_MODEL", "gpt-4.1"),
             max_context_chars=int(os.getenv("CHEMXAI_MAX_CONTEXT_CHARS", "120000")),
@@ -31,7 +35,8 @@ class Settings:
         )
 
     def require_api_key(self) -> None:
-        if not self.openai_api_key:
+        if not self.api_key:
             raise RuntimeError(
-                "OPENAI_API_KEY is missing. Copy .env.example to .env and set the key."
+                "API key is missing. Copy .env.example to .env and set "
+                "CHEMXAI_API_KEY or OPENAI_API_KEY."
             )

@@ -12,7 +12,7 @@ from chemxai_literature.database import LiteratureDatabase
 from chemxai_literature.exporters import RunExporter
 from chemxai_literature.pipeline import LiteratureOrchestrator
 from chemxai_literature.prompts import PromptRegistry
-from chemxai_literature.providers.openai_chat import OpenAIChatProvider
+from chemxai_literature.providers import build_chat_provider
 from chemxai_literature.providers.pymupdf_parser import PyMuPDFParser
 from chemxai_literature.schemas.records import LiteratureRecord
 from chemxai_literature.schemas.synthesis import SynthesisParameterOutput
@@ -52,10 +52,7 @@ async def extract_folder(
     orchestrator = LiteratureOrchestrator(
         settings=settings,
         parser=PyMuPDFParser(settings.min_page_text_chars),
-        chat=OpenAIChatProvider(
-            api_key=settings.openai_api_key,
-            default_model=settings.extraction_model,
-        ),
+        chat=build_chat_provider(settings=settings, default_model=settings.extraction_model),
         classifier=SectionClassifier(),
         prompts=PromptRegistry(settings.root_dir / "prompts"),
     )
@@ -88,13 +85,16 @@ async def extract_folder(
                 }
             )
 
-    syntheses: list[SynthesisParameterOutput] = [
-        compound.synthesis
+    compounds = [
+        compound
         for record in records
         for compound in record.compounds
         if compound.synthesis is not None
     ]
-    exporter.save_combined_syntheses(syntheses)
+    syntheses: list[SynthesisParameterOutput] = [
+        compound.synthesis for compound in compounds if compound.synthesis is not None
+    ]
+    exporter.save_combined_syntheses(compounds)
 
     manifest = {
         "run_id": run_id,
